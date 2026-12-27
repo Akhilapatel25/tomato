@@ -109,3 +109,44 @@ docker run --rm --network "container:$app" -v "${PWD}:/app" -w /app python:3.12-
 ### Results on Windows
 - Tests: 6 run, 0 failures, 0 errors
 - Simulator: 250/250 orders delivered, 0 double assignments
+
+## Test Logins
+
+No hardcoded test passwords are provided. Generate temporary customer, restaurant, and rider authentication tokens by calling:
+
+`POST /api/eval/actors`
+
+Refer to the Swagger documentation at `/docs` for request details.
+
+## Feature Status
+
+**Implemented and covered by automated tests**
+- Order creation
+- Payment webhook handling
+- Dispatch concurrency
+- Rider offline handling
+
+**Implemented but not yet covered by automated tests**
+- Live order tracking
+- AI support (uses rule-based responses by default; Gemini integration is available when an API key is configured)
+
+## AI Usage Log
+
+**Tools Used**
+- ChatGPT
+- Claude
+
+**AI Assistance**
+- Used AI tools for development guidance, debugging, test setup, deployment instructions, and technical documentation.
+- Claude helped diagnose and resolve a test setup issue and assisted with deployment steps and the initial draft of `ARCHITECTURE.md`.
+- ChatGPT assisted with code explanations, implementation guidance, and troubleshooting.
+
+**My Contributions**
+- Reviewed and worked on the application implementation.
+- Ran the application build, automated tests, and simulator.
+- Applied the test setup fix and verified the application.
+- Configured and deployed the backend on Render.
+- Reviewed the API functionality and deployment configuration.
+
+**External Contributions**
+- No third-party code contributions are claimed as part of my implementation.

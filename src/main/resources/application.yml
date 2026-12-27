@@ -1,0 +1,58 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: tomato-live
+
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/tomato}
+    username: ${DATABASE_USERNAME:tomato}
+    password: ${DATABASE_PASSWORD:tomato_dev_password}
+    hikari:
+      maximum-pool-size: 20
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /docs
+
+tomato:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-jwt-secret-change-me-at-least-32-bytes-long}
+    expiration-seconds: ${JWT_EXPIRATION_SECONDS:86400}
+  webhook:
+    secret: ${WEBHOOK_SECRET:whsec_aiopen_r2_test}
+    tolerance-seconds: ${WEBHOOK_TOLERANCE_SECONDS:300}
+  eval:
+    enabled: ${ENABLE_EVAL_HOOKS:true}
+  dispatch:
+    offer-timeout-seconds: 30
+    rider-offline-seconds: 60
+  rate-limit:
+    enabled: ${RATE_LIMIT_ENABLED:true}
+    default-per-minute: ${RATE_LIMIT_DEFAULT_PER_MINUTE:300}
+    location-per-minute: ${RATE_LIMIT_LOCATION_PER_MINUTE:120}
+  ai:
+    api-key: ${LLM_API_KEY:}
+    model: ${LLM_MODEL:gemini-2.5-flash}

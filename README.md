@@ -79,3 +79,33 @@ docker run --rm -v "$(pwd)":/app -v "$HOME/.m2":/root/.m2 \
 # 4. Run 100-rider / 250-order simulator
 python3 scripts/simulate.py --base-url http://localhost:8080 --orders 250 --riders 100
 ```
+
+## Setup & Testing on Windows (PowerShell)
+
+Requirements: Git and Docker Desktop (with WSL 2). Java, Maven and Python are not needed.
+
+```powershell
+# 1. Start PostgreSQL and Redis
+docker compose up -d
+
+# 2. Build and run the app (keep this window open)
+docker build -t tomato .
+docker run --rm --network tomato_default -p 8080:8080 -e DATABASE_URL=jdbc:postgresql://postgres:5432/tomato -e REDIS_HOST=redis -e RATE_LIMIT_ENABLED=false tomato
+```
+
+Check http://localhost:8080/health and http://localhost:8080/docs
+
+In a second PowerShell window, from the project folder:
+
+```powershell
+# 3. Run tests
+docker run --rm -v "${PWD}:/app" -v /var/run/docker.sock:/var/run/docker.sock -e TESTCONTAINERS_HOST_OVERRIDE=host.docker.internal -w /app maven:3.9-eclipse-temurin-17 mvn test "-Dapi.version=1.44"
+
+# 4. Run the simulator (app must be running)
+$app = docker ps -q --filter ancestor=tomato
+docker run --rm --network "container:$app" -v "${PWD}:/app" -w /app python:3.12-slim python -u scripts/simulate.py --base-url http://localhost:8080
+```
+
+### Results on Windows
+- Tests: 6 run, 0 failures, 0 errors
+- Simulator: 250/250 orders delivered, 0 double assignments
